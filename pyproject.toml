@@ -1,0 +1,33 @@
+[project]
+name = "cnndemo"
+version = "0.1.0"
+description = "Fine-tuning a pretrained CNN on aerial images, and running it in the browser"
+readme = "README.md"
+authors = [
+    { name = "David Kirkby" }
+]
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+# torch and torchvision at the lectures repo's versions, so the deck and this
+# pipeline cannot disagree. onnx and onnxruntime arrive with Stage 2.
+dependencies = [
+    "numpy>=2.1",
+    "pillow>=11",
+    "scikit-learn>=1.6",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+]
+
+[project.scripts]
+cnndemo = "cnndemo.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

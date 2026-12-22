@@ -1,0 +1,14 @@
+# Groups kept on one side of the split (data.similar_pairs), one per line
+airplane/airplane01.tif airplane/airplane02.tif
+beach/beach08.tif beach/beach09.tif
+beach/beach16.tif beach/beach85.tif beach/beach86.tif beach/beach87.tif beach/beach88.tif beach/beach89.tif beach/beach90.tif beach/beach91.tif beach/beach92.tif
+beach/beach29.tif beach/beach79.tif
+beach/beach77.tif beach/beach78.tif
+runway/runway21.tif runway/runway39.tif runway/runway45.tif
+runway/runway28.tif runway/runway29.tif
+runway/runway31.tif runway/runway37.tif
+runway/runway33.tif runway/runway34.tif
+runway/runway41.tif runway/runway48.tif
+runway/runway51.tif runway/runway53.tif runway/runway59.tif
+runway/runway69.tif runway/runway82.tif
+runway/runway70.tif runway/runway89.tif
