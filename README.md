@@ -5,22 +5,98 @@ from the **UC Merced Land Use** dataset, and running the result in a browser,
 offline. A case study for lecture 4 of *Neural Networks and Deep Learning*
 (UCI, MS Applied AI for Science).
 
-**Status: Stage 1 done** — the pipeline and experiments E-A to E-E. See
-[`PLAN.md`](PLAN.md) for the design, and [`notes/stage0.md`](notes/stage0.md)
-and [`notes/stage1.md`](notes/stage1.md) for what each stage measured.
+**Status: Stage 2 done** — the pipeline, experiments E-A to E-E, and the
+ONNX export, verified. See [`PLAN.md`](PLAN.md) for the design, and
+[`notes/`](notes/) for what each stage measured.
 
-## Quick start
+## On your own laptop
+
+**What you need:**
+
+- **A Mac with Apple silicon** (M1 or later) **and macOS 14 or later.**
+  PyTorch 2.15 publishes no build for Intel Macs, or for older macOS.
+  Windows and Linux will be covered later; they are not tested yet.
+- **About 2 GB of disk:** 1 GB for the Python environment, 740 MB for the
+  images (the zip and its contents), 45 MB for the network's weights.
+- **About 600 MiB of downloads** in all. Each one is listed below, and the
+  two big files are named, with their sizes, before anything downloads.
+- **git**: on a Mac, `xcode-select --install` provides it.
+
+**1. Install uv**, the tool that manages the Python environment. One line,
+from [astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+or `brew install uv` if you use Homebrew. Then open a new terminal.
+
+**2. Get the code:**
+
+```
+git clone https://github.com/dkirkby/cnndemo.git
+cd cnndemo
+```
+
+**3. Create the environment:**
 
 ```
 uv sync
-uv run cnndemo data          # fetch UC Merced (asks first, ~317 MiB), check it, unpack it
+```
+
+uv downloads:
+
+- Python 3.12, about 20 MiB, if you do not have it;
+- the packages pinned in `uv.lock`, about 225 MiB, most of it PyTorch.
+
+Everything goes in `.venv/` inside the repo, and nothing else on your
+computer changes. Every command below starts with `uv run`, which uses that
+environment. You never need to activate it, or to install anything with
+pip.
+
+**4. Get the data and the weights:**
+
+```
+uv run cnndemo data
+```
+
+It asks before each download, and checks each file's SHA-256 afterwards:
+
+- **UC Merced Land Use**: 317 MiB, from a copy on Hugging Face. It is
+  unpacked into `data/`.
+- **ResNet-18's ImageNet weights**: 44.7 MiB, from download.pytorch.org,
+  into PyTorch's cache, `~/.cache/torch`.
+
+**5. Time the in-class recipe:**
+
+```
+uv run cnndemo bench
+```
+
+This runs the recipe a student will run in class, on the Apple GPU:
+
+- a linear probe at 224 pixels;
+- then five epochs of full fine-tuning at 128 pixels.
+
+It then runs the same on the CPU alone (the probe, and one epoch), and times
+the browser model. It takes 5–15 minutes. The results go in
+`notes/bench/<Mac model>-<date>.json`. The file records the Mac's model,
+chip, memory and macOS version, but not its name.
+
+## The full pipeline (instructor)
+
+```
+uv sync
+uv run cnndemo data          # UC Merced and the ResNet-18 weights (asks first)
 uv run cnndemo experiments   # E-A to E-E, about 2 hours on an Apple GPU; cached in runs/
 uv run cnndemo published     # the published model, on CPU, about 16 minutes; cached in runs/
 uv run cnndemo evaluate      # -> published/metrics.json and one CSV per experiment
+uv run cnndemo export        # -> published/model.onnx, golden.json, class lists, manifest.json
+uv run cnndemo verify        # hashes; ONNX against PyTorch and metrics.json
 ```
 
-Or all four in one: `uv run cnndemo all`. From a clean clone it reproduces
-`published/metrics.json` exactly (checked; `notes/stage1.md` §8).
+Or all six in one: `uv run cnndemo all`. From a clean clone it reproduces
+`published/` exactly (checked: `notes/stage1.md` §8, `notes/stage2.md` §3).
 
 The split under `splits/` is committed: every stage, and every student, uses
 the same 1,260 training, 420 validation and 420 test images.

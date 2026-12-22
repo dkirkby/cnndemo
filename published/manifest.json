@@ -1,0 +1,55 @@
+{
+ "model": {
+  "input": "pixels: uint8 (N, 3, H, W), RGB, H and W from 16 to 1024",
+  "outputs": {
+   "landuse": "(N, 21) logits",
+   "imagenet": "(N, 1000) logits"
+  },
+  "size": 224,
+  "opset": 18,
+  "torch": "2.15.0",
+  "checkpoint_sha256": "13fc6468deed7b4e5cc0b000201facfb55e41547ba6e1e7a8f88443d200aad73"
+ },
+ "files": {
+  "e_a.csv": {
+   "bytes": 894,
+   "sha256": "f563bba01340ba12f2687f4f5b81c059c0779135b0576f6893fb3acc152aabf4"
+  },
+  "e_b.csv": {
+   "bytes": 2479,
+   "sha256": "a60d3a5b7540882e05e3371613e6b842bd06af046d3bc89b498fb7d1c5fd8716"
+  },
+  "e_c.csv": {
+   "bytes": 1160,
+   "sha256": "69355e9fc20625ba8ea1768ebb1400a3ec2f1ea2be2858d5f22e822630d8edc4"
+  },
+  "e_d.csv": {
+   "bytes": 1402,
+   "sha256": "966403f5040a6e2824989cc460727f6bfc264791116bb156b20b62c4232f7184"
+  },
+  "e_e.csv": {
+   "bytes": 1178,
+   "sha256": "50e1da71835a38d692fc0dd76fddfc05da03bf82f56af12295d1bbd518911067"
+  },
+  "golden.json": {
+   "bytes": 355538,
+   "sha256": "689a592e4998855271581a1f1f45cc287766e3debe451ec1f5fe3093b725d843"
+  },
+  "imagenet_classes.json": {
+   "bytes": 14491,
+   "sha256": "9a3884ad6001e42657333bc37fde52ccf440b250eb8181e4d6d6a755f92486fa"
+  },
+  "landuse_classes.json": {
+   "bytes": 323,
+   "sha256": "41396ba633ca93302e3dffba5ef8eee2786e2d84f7c91a73be847592d5d21ccc"
+  },
+  "metrics.json": {
+   "bytes": 14688,
+   "sha256": "56e64fccf0cdaa9323226c379a0389e47e9023c69b94ce5b80ee4c7323c3c937"
+  },
+  "model.onnx": {
+   "bytes": 46798488,
+   "sha256": "4fa4bac493276c83e85ec21539fde46791e4e08e7af6bfff3c206ccaa7ad9b3f"
+  }
+ }
+}

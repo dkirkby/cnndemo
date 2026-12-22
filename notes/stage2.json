@@ -1,0 +1,58 @@
+{
+ "precision": {
+  "test_images": 420,
+  "max_abs_diff_landuse": 3.361701965332031e-05,
+  "max_abs_diff_imagenet": 5.8650970458984375e-05,
+  "tolerance": 0.0001,
+  "model_bytes": 46798488
+ },
+ "_env": {
+  "onnxruntime": "1.32.0",
+  "torch": "2.15.0",
+  "python": "3.12.13",
+  "machine": "arm64",
+  "cpus": 10
+ },
+ "latency_cpu": {
+  "S224_threads1": {
+   "load_s": 0.014,
+   "median_ms": 47.5,
+   "min_ms": 46.3
+  },
+  "S224_threads2": {
+   "load_s": 0.013,
+   "median_ms": 26.1,
+   "min_ms": 26.0
+  },
+  "S224_threads4": {
+   "load_s": 0.012,
+   "median_ms": 15.0,
+   "min_ms": 14.7
+  },
+  "S224_threads0": {
+   "load_s": 0.014,
+   "median_ms": 13.2,
+   "min_ms": 13.2
+  },
+  "S128_threads1": {
+   "load_s": 0.013,
+   "median_ms": 15.8,
+   "min_ms": 14.9
+  },
+  "S128_threads2": {
+   "load_s": 0.013,
+   "median_ms": 8.4,
+   "min_ms": 8.3
+  },
+  "S128_threads4": {
+   "load_s": 0.012,
+   "median_ms": 5.0,
+   "min_ms": 5.0
+  },
+  "S128_threads0": {
+   "load_s": 0.013,
+   "median_ms": 4.7,
+   "min_ms": 4.7
+  }
+ }
+}
