@@ -152,7 +152,17 @@ def export() -> None:
                  "decoded as cnndemo.data.load does.",
         "tolerance": TOLERANCE, "probes": probes}, indent=1) + "\n")
     print(f"{GOLDEN.relative_to(data.ROOT)}: {len(probes)} probes")
+    record_onnx_hash()
     write_manifest()
+
+
+def record_onnx_hash() -> None:
+    """PLAN Stage 5: the committed model's SHA-256, in metrics.json beside its checkpoint's."""
+    path = PUBLISHED / "metrics.json"
+    metrics = json.loads(path.read_text())
+    metrics["published"]["onnx_sha256"] = sha(MODEL)
+    path.write_text(json.dumps(metrics, indent=1) + "\n")
+    print(f"{path.relative_to(data.ROOT)}: onnx_sha256 recorded")
 
 
 def strip_metadata(path: Path) -> None:
@@ -256,6 +266,10 @@ def verify() -> None:
         fail("metrics.json and manifest.json name different checkpoints")
     else:
         ok("metrics.json and the ONNX model come from the same checkpoint")
+    if metrics["published"].get("onnx_sha256") != sha(MODEL):
+        fail("metrics.json's onnx_sha256 is missing or differs from model.onnx's")
+    else:
+        ok("metrics.json records model.onnx's SHA-256")
 
     print("the demo's bundled images")
     from cnndemo.samples import SAMPLES, png_pixels

@@ -5,7 +5,7 @@ and running the result in a browser, offline. A case study for lecture 4 of
 *Neural Networks and Deep Learning* (UCI). The lectures repo,
 `../../lectures`, reads this repo's `published/` snapshot read-only.
 
-## Status: Stage 4 done (`notes/stage4.md`); Stage 5, publish, is next (it also takes Pages online)
+## Status: Stage 5, publish, in progress (`notes/stage5.md`)
 
 `PLAN.md` is the design; **read it before writing anything**. Its §9
 decisions are settled. `notes/stage0.md` to `notes/stage4.md` record what
@@ -31,7 +31,9 @@ where they disagree with the plan, the notes are newer.
   photos yet: each needs approval.
 - **`data/` and `runs/` are never committed.** `splits/` is, and it is the
   contract: every stage, and every student, uses those exact files.
-- **The 47 MB ONNX file is committed once**, at Stage 5, when final.
+- **The 47 MB ONNX file is committed once**, at Stage 5. A new one means a
+  new commit of 47 MB in a public history: only for a real fix, and only
+  when the user asks.
 - **Every number quoted anywhere comes from a JSON file a script wrote**
   (`notes/stageN.json`, `published/metrics.json`, `published/manifest.json`), never
   typed from memory.
@@ -55,7 +57,7 @@ where they disagree with the plan, the notes are newer.
 | `notes/stage0.py`, `notes/stage2.py` | each stage's measurements → `notes/stageN.json` (records; not rerun by later stages) |
 | `splits/` | train / val / test file lists, and `linked.txt`, the groups kept together |
 | `runs/` | one cached JSON per training run, and the published checkpoint; delete a file to rerun it; never committed |
-| `published/` | `metrics.json` and one CSV per experiment (`cnndemo evaluate`); `model.onnx` (ignored by git until Stage 5), `golden.json`, the class lists and `manifest.json` (`cnndemo export`) |
+| `published/` | `metrics.json` and one CSV per experiment (`cnndemo evaluate`); `model.onnx` (committed at Stage 5; its SHA-256 is in `metrics.json`), `CREDITS.md`, `samples/`, `golden.json`, the class lists and `manifest.json` (`cnndemo export`) |
 | `tests/` | `uv run pytest`; tests needing the ImageNet weights skip if they are not cached |
 
 **The published model trains on CPU with

@@ -472,7 +472,8 @@
    "tenniscourt": 1.0
   },
   "imagenet_agreement_on_test": 0.009523809523809525,
-  "checkpoint_sha256": "13fc6468deed7b4e5cc0b000201facfb55e41547ba6e1e7a8f88443d200aad73"
+  "checkpoint_sha256": "13fc6468deed7b4e5cc0b000201facfb55e41547ba6e1e7a8f88443d200aad73",
+  "onnx_sha256": "4fa4bac493276c83e85ec21539fde46791e4e08e7af6bfff3c206ccaa7ad9b3f"
  },
  "E-D": {
   "confusion": [

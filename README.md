@@ -5,9 +5,13 @@ from the **UC Merced Land Use** dataset, and running the result in a browser,
 offline. A case study for lecture 4 of *Neural Networks and Deep Learning*
 (UCI, MS Applied AI for Science).
 
-**Status: Stage 4 done** — the pipeline, experiments E-A to E-E, the ONNX
-export, the browser demo in `frontend/` (online on GitHub Pages at Stage 5),
-and the student notebook, `notebooks/finetune.ipynb` (`notes/stage4.md`). See [`PLAN.md`](PLAN.md) for the design, and
+**Status: published** — the pipeline, experiments E-A to E-E, the ONNX model
+(committed in `published/`), the browser demo in `frontend/`, and the student
+notebook, `notebooks/finetune.ipynb`. The demo is online at
+**https://dkirkby.github.io/cnndemo/**.
+
+**Try the demo** there, or locally (see "The browser demo" below): nothing you
+show it leaves the page. See [`PLAN.md`](PLAN.md) for the design, and
 [`notes/`](notes/) for what each stage measured.
 
 ## On your own laptop
@@ -165,12 +169,17 @@ one) it uses one thread.
 
 ## Data and weights
 
+Full credits and terms: [`published/CREDITS.md`](published/CREDITS.md).
+
 - **UC Merced Land Use**: Yang & Newsam, *Bag-of-visual-words and spatial
   extensions for land-use classification*, ACM SIGSPATIAL 2010. Imagery from
-  the USGS National Map. Licence: see `notes/stage0.md`.
-- **ResNet-18 ImageNet weights** from torchvision (BSD-3 code; the weights
-  were trained on ImageNet, whose terms limit it to non-commercial research
-  and education). Anything derived from them here is for education.
+  the USGS National Map, described by the USGS as public domain.
+- **ResNet-18 ImageNet weights** from torchvision (BSD-3 code). The weights
+  were trained on ImageNet, whose terms allow non-commercial research and
+  education. **`published/model.onnx` is derived from them**, and is published
+  for education, as a course case study. `uv run cnndemo all` regenerates it
+  from torchvision's weights, bit for bit (`notes/stage1.md` §8,
+  `notes/stage2.md` §3).
 
 ## Licence
 
