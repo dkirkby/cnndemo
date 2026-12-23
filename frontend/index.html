@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Land use from above: a fine-tuned ResNet-18 in your browser</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header>
+  <h1>Land use from above</h1>
+  <p class="lede">A ResNet-18, pretrained on ImageNet and fine-tuned on 21 classes of
+    aerial images, running in your browser: nothing you show it leaves this page.</p>
+  <p id="status" class="status" role="status">Loading the model…</p>
+</header>
+
+<section class="inputs">
+  <h2>Test images it never trained on <span class="dim">(UC Merced Land Use)</span></h2>
+  <div id="strip" class="strip"></div>
+  <label id="drop" class="drop">
+    <input id="file" type="file" accept="image/*" hidden>
+    <strong>Your own image</strong>: drop it here, or click to choose.
+    <span class="dim">It is cropped to a square and scaled to at most 256 × 256.</span>
+  </label>
+</section>
+
+<main class="grid">
+  <section class="view">
+    <canvas id="canvas" width="256" height="256" aria-label="the image the model sees"></canvas>
+    <p id="caption" class="caption"></p>
+    <button id="rotate" type="button" disabled>Rotate 90°</button>
+    <p class="dim small">Trained with all eight flips and quarter turns, so ideally the
+      answer does not change.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Land use <span class="dim">(the new head)</span></h2>
+    <p id="landuse-top" class="top"></p>
+    <div id="landuse" class="bars"></div>
+    <p class="note">This model can only answer with one of the 21 classes it was trained on.</p>
+  </section>
+
+  <section class="panel">
+    <h2>ImageNet <span class="dim">(the original head, now reading fine-tuned features)</span></h2>
+    <div id="imagenet" class="bars"></div>
+    <p id="original" class="original"></p>
+    <p class="dim small">Fine-tuning changed every layer beneath this head, which was
+      left untouched. What it says now, against what the original network said, is how
+      much ImageNet knowledge survived.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="controls">
+    <button id="selftest" type="button" disabled>Check against PyTorch</button>
+    <span id="selftest-result"></span>
+  </div>
+  <p id="credit" class="dim small"></p>
+  <p class="dim small">Model: torchvision's ResNet-18 ImageNet weights, fine-tuned for
+    teaching (<em>Neural Networks and Deep Learning</em>, UC Irvine); ImageNet's terms limit
+    its use to non-commercial research and education. Runs in
+    <a href="licences/onnxruntime-web.txt">onnxruntime-web</a> (MIT).</p>
+</footer>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

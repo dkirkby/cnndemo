@@ -35,10 +35,11 @@ def main() -> None:
     sub.add_parser("published", help="train the published model on CPU (cached in runs/)")
     sub.add_parser("evaluate", help="assemble published/metrics.json and the CSVs")
     sub.add_parser("export", help="the ONNX model, golden probes, class lists, manifest")
+    sub.add_parser("samples", help="the demo's bundled images and the original model's answers")
     sub.add_parser("verify", help="check published/ against PyTorch and metrics.json")
     b = sub.add_parser("bench", help="time the in-class recipe on this computer")
     b.add_argument("--yes", action="store_true", help="do not ask before downloading")
-    a = sub.add_parser("all", help="data, experiments, published, evaluate, export, verify")
+    a = sub.add_parser("all", help="data, experiments, published, evaluate, export, samples, verify")
     a.add_argument("--yes", action="store_true")
     args = ap.parse_args()
 
@@ -65,10 +66,13 @@ def main() -> None:
             s = m["E-A"][k]
             print(f"E-A {k:9s} {s['mean']:.3f}  sd {s['sd']:.3f}  ({len(s['test'])} seeds)")
         print("-> published/metrics.json")
-    if args.cmd in ("export", "verify", "all"):
+    if args.cmd in ("export", "samples", "verify", "all"):
         from cnndemo import export as E
     if args.cmd in ("export", "all"):
         E.export()
+    if args.cmd in ("samples", "all"):
+        from cnndemo.samples import write_samples
+        write_samples()
     if args.cmd in ("verify", "all"):
         E.verify()
     if args.cmd == "bench":

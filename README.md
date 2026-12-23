@@ -5,8 +5,9 @@ from the **UC Merced Land Use** dataset, and running the result in a browser,
 offline. A case study for lecture 4 of *Neural Networks and Deep Learning*
 (UCI, MS Applied AI for Science).
 
-**Status: Stage 2 done** — the pipeline, experiments E-A to E-E, and the
-ONNX export, verified. See [`PLAN.md`](PLAN.md) for the design, and
+**Status: Stage 3 built** — the pipeline, experiments E-A to E-E, the
+ONNX export, and the browser demo in `frontend/`; Safari and Pages still to
+check (`notes/stage3.md`). See [`PLAN.md`](PLAN.md) for the design, and
 [`notes/`](notes/) for what each stage measured.
 
 ## On your own laptop
@@ -119,14 +120,35 @@ uv run cnndemo experiments   # E-A to E-E, about 2 hours on an Apple GPU; cached
 uv run cnndemo published     # the published model, on CPU, about 16 minutes; cached in runs/
 uv run cnndemo evaluate      # -> published/metrics.json and one CSV per experiment
 uv run cnndemo export        # -> published/model.onnx, golden.json, class lists, manifest.json
+uv run cnndemo samples       # -> published/samples/: the demo's 21 images, the original model's answers
 uv run cnndemo verify        # hashes; ONNX against PyTorch and metrics.json
 ```
 
-Or all six in one: `uv run cnndemo all`. From a clean clone it reproduces
+Or all seven in one: `uv run cnndemo all`. From a clean clone it reproduces
 `published/` exactly (checked: `notes/stage1.md` §8, `notes/stage2.md` §3).
 
 The split under `splits/` is committed: every stage, and every student, uses
 the same 1,260 training, 420 validation and 420 test images.
+
+## The browser demo
+
+`frontend/` is the page: the published model in onnxruntime-web's WebAssembly
+build, with everything (the model, the runtime, the images) served from the
+same place. Nothing leaves the page. It needs Node 20 or later, and the
+published files (`uv run cnndemo export` and `samples`).
+
+```
+cd frontend
+npm ci --ignore-scripts   # about 230 MB in node_modules/, never committed
+npm test                  # the 23 golden probes through onnxruntime-web, in Node
+npm run build             # -> frontend/dist/, about 63 MB, most of it the model
+npm run preview           # http://localhost:4173, up to 4 threads
+```
+
+`npm run dev` serves the page while you edit it. The page's **Check against
+PyTorch** button runs the same 23 probes in the browser. `frontend/dist/` runs
+from any static server, but without cross-origin isolation (GitHub Pages, for
+one) it uses one thread.
 
 ## Data and weights
 

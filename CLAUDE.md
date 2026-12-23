@@ -5,10 +5,10 @@ and running the result in a browser, offline. A case study for lecture 4 of
 *Neural Networks and Deep Learning* (UCI). The lectures repo,
 `../../lectures`, reads this repo's `published/` snapshot read-only.
 
-## Status: Stage 2 done (`notes/stage2.md`); Stage 3, the browser demo, is next
+## Status: Stage 3 built (`notes/stage3.md`); Safari and Pages still to check, then Stage 4
 
 `PLAN.md` is the design; **read it before writing anything**. Its §9
-decisions are settled. `notes/stage0.md` to `notes/stage2.md` record what
+decisions are settled. `notes/stage0.md` to `notes/stage3.md` record what
 each stage measured and where it changed the plan (Stage 1 chose S = 224);
 where they disagree with the plan, the notes are newer.
 
@@ -24,7 +24,9 @@ where they disagree with the plan, the notes are newer.
   Approved so far: UC Merced (from the Hugging Face mirror, checked against
   its SHA-256 in `data.py`), torchvision's ResNet-18 weights (SHA-256 in
   `model.py`; `cnndemo data` asks before fetching them), and onnx,
-  onnxruntime and onnxscript with their dependencies.
+  onnxruntime and onnxscript with their dependencies; the npm packages
+  onnxruntime-web, vite, typescript and vitest with theirs (`frontend/`,
+  22 December 2026). No everyday photos yet: each needs approval.
 - **`data/` and `runs/` are never committed.** `splits/` is, and it is the
   contract: every stage, and every student, uses those exact files.
 - **The 47 MB ONNX file is committed once**, at Stage 5, when final.
@@ -43,8 +45,10 @@ where they disagree with the plan, the notes are newer.
 | `src/cnndemo/train.py` | preprocessing, augmentation, the probe, full fine-tune / scratch |
 | `src/cnndemo/experiments.py` | E-A to E-E, the published model, `published/metrics.json` |
 | `src/cnndemo/export.py` | the ONNX model (preprocessing in the graph), golden probes, manifest; `verify` |
+| `src/cnndemo/samples.py` | the demo's 21 bundled PNGs (golden.json's whole-image probes) and the original model's top 5 for each |
+| `frontend/` | the browser demo: Vite + TypeScript + onnxruntime-web (WebAssembly only); `npm test` runs the golden probes in Node; `npm run record` writes `notes/stage3.json` |
 | `src/cnndemo/bench.py` | `cnndemo bench`: times the in-class recipe on a laptop → `notes/bench/<model>-<date>.json` |
-| `src/cnndemo/cli.py` | `uv run cnndemo data / train / experiments / published / evaluate / export / verify / all / bench` |
+| `src/cnndemo/cli.py` | `uv run cnndemo data / train / experiments / published / evaluate / export / samples / verify / all / bench` |
 | `notes/stage0.py`, `notes/stage2.py` | each stage's measurements → `notes/stageN.json` (records; not rerun by later stages) |
 | `splits/` | train / val / test file lists, and `linked.txt`, the groups kept together |
 | `runs/` | one cached JSON per training run, and the published checkpoint; delete a file to rerun it; never committed |

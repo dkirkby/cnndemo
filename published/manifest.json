@@ -50,6 +50,94 @@
   "model.onnx": {
    "bytes": 46798488,
    "sha256": "4fa4bac493276c83e85ec21539fde46791e4e08e7af6bfff3c206ccaa7ad9b3f"
+  },
+  "samples/agricultural.png": {
+   "bytes": 155765,
+   "sha256": "3d026d75d57bf4cdf833dd0290fc990bbd1ac516fb011fc2de0f72cab0c7cb65"
+  },
+  "samples/airplane.png": {
+   "bytes": 82899,
+   "sha256": "15adc1d44a173e17f2c2b98091ee1cd74fd8c8679afb6064043f20a60225d634"
+  },
+  "samples/baseballdiamond.png": {
+   "bytes": 88507,
+   "sha256": "86b08bf69c84adc5e67fb91195705e4be81743549fb1637ded6b2d8f86438244"
+  },
+  "samples/beach.png": {
+   "bytes": 113413,
+   "sha256": "d827b233c168837221aa19337d48ad0f5da3b864210f84035bb9dcea8b5d3b19"
+  },
+  "samples/buildings.png": {
+   "bytes": 105421,
+   "sha256": "54bac70525f9efc3784954642b072632534c7733351f88e97e94697d3892fea7"
+  },
+  "samples/chaparral.png": {
+   "bytes": 138933,
+   "sha256": "bd5ef08f65c0e57edd381716e6d3e6633c1c5e3752b784136ff935f7ebc06964"
+  },
+  "samples/denseresidential.png": {
+   "bytes": 125798,
+   "sha256": "b628adaaa8adf2c3a1f6328bb4c10874d249930a05ed225fe1bef06a8597f24f"
+  },
+  "samples/forest.png": {
+   "bytes": 90668,
+   "sha256": "ce53418decee9fa0f05d056e161764da20f43acdfbac0477d925b2619153c2e2"
+  },
+  "samples/freeway.png": {
+   "bytes": 107127,
+   "sha256": "04ba138d5cca11c468646eecdb712011208961222379cfad474541029b9d3578"
+  },
+  "samples/golfcourse.png": {
+   "bytes": 106534,
+   "sha256": "acb749b703f502612b486ba0e2570e0688e48fcd0d05b4727606acdce9094fbe"
+  },
+  "samples/harbor.png": {
+   "bytes": 117882,
+   "sha256": "a14176939a94f0bf7192b209b6017ed0ac7a22fca85731327239f21cddb4379a"
+  },
+  "samples/intersection.png": {
+   "bytes": 109126,
+   "sha256": "1cce00c6811a6d00683c86817f6177488e507d5d601926648bd9f9f08ba05570"
+  },
+  "samples/mediumresidential.png": {
+   "bytes": 130627,
+   "sha256": "2a2647d9d5d7bbdf725d9a4ab94d5776b9297b81a6ca9f17800cb9dd373e40c2"
+  },
+  "samples/mobilehomepark.png": {
+   "bytes": 146925,
+   "sha256": "05c707187266a81713baceb7ead686054213af7b9d33f3f5fc6f8f77eabfa5d0"
+  },
+  "samples/overpass.png": {
+   "bytes": 121455,
+   "sha256": "8864487c590cb950957c00463733f9f2e5e96f9fdd0cf53adc6cbff8a33ec1ed"
+  },
+  "samples/parkinglot.png": {
+   "bytes": 122166,
+   "sha256": "b732f95f756feeef879fc16300d71c8eeacb062dc4acaa506d65f338bef45a8f"
+  },
+  "samples/river.png": {
+   "bytes": 138197,
+   "sha256": "34c65c9efa4f3ec7e248880e5482dd6111845538b89d823188a1f8a448fbe79e"
+  },
+  "samples/runway.png": {
+   "bytes": 96246,
+   "sha256": "64d211aaadfbc7e5b22c6a73cd1b9854d4a9a981626b2922ae1b2550a52eea6b"
+  },
+  "samples/sparseresidential.png": {
+   "bytes": 130915,
+   "sha256": "a9800369f15cd57c8320d0d48ac037a2f4bee7fd6b211a961858a3ab49f8b4a2"
+  },
+  "samples/storagetanks.png": {
+   "bytes": 114939,
+   "sha256": "e5731b380b988ee3f5f753ce1349816d2f0d86c6ef2a5a6e5be562836d8191ad"
+  },
+  "samples/tenniscourt.png": {
+   "bytes": 140432,
+   "sha256": "51064391bab71ae2f604929c377e82dd9a5eccbb3625db7a32173f159063e2cb"
+  },
+  "samples.json": {
+   "bytes": 7885,
+   "sha256": "44461e94de0f314c1dc629e0335ba9e8baae0a60ea0e74dd86e961efd3eec405"
   }
  }
 }

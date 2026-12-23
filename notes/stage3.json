@@ -1,0 +1,27 @@
+{
+ "about": "Stage 3: the golden probes through onnxruntime-web's WebAssembly build in Node, one thread, from the bundled PNGs (frontend/tests/golden.test.ts, npm run record).",
+ "onnxruntime-web": "1.31.1",
+ "node": "24.7.0",
+ "platform": "darwin arm64",
+ "probes": 23,
+ "passed": 23,
+ "tolerance": 0.0001,
+ "max_abs_logit_difference": 0.0000351,
+ "ms_per_256_image": {
+  "median_of_10": 101.5,
+  "runs": [
+   104.2,
+   103.3,
+   104.4,
+   101.7,
+   102,
+   100.7,
+   101.9,
+   101,
+   101.3,
+   101.1,
+   101.5,
+   100.7
+  ]
+ }
+}

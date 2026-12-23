@@ -471,7 +471,9 @@ A single page.
 **Running it:**
 
 - The model loads once, from the same origin.
-- A status line reports WebAssembly or WebGPU, and the time per image.
+- A status line reports the backend and the time per image. **WebGPU was
+  dropped in Stage 3** (it fails on the uint8 input in onnxruntime-web
+  1.31.1; `notes/stage3.md` §3): WebAssembly only.
 - The page must work **with the network unplugged** after its first load,
   and from `npm run preview` on the lecture laptop. That needs checking in
   the browser the lecture hall uses.

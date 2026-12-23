@@ -167,15 +167,25 @@ def strip_metadata(path: Path) -> None:
 PATH_MARKERS = (b"/Users/", b"/home/", b"/private/", b"\\Users\\", b'.py", line')
 
 
+def published_files() -> list[Path]:
+    """Every published file but the manifest, samples/ included."""
+    return sorted(p for p in PUBLISHED.rglob("*") if p.is_file() and p != MANIFEST
+                  and not p.name.startswith("."))
+
+
+def rel(p: Path) -> str:
+    return p.relative_to(PUBLISHED).as_posix()
+
+
 def write_manifest() -> None:
-    files = sorted(p for p in PUBLISHED.iterdir() if p.is_file() and p != MANIFEST)
+    files = published_files()
     MANIFEST.write_text(json.dumps({
         "model": {"input": "pixels: uint8 (N, 3, H, W), RGB, H and W from 16 to "
                            f"{MAX_SIDE}", "outputs": {"landuse": "(N, 21) logits",
                                                      "imagenet": "(N, 1000) logits"},
                   "size": PUBLISHED_SIZE, "opset": OPSET, "torch": torch.__version__,
                   "checkpoint_sha256": sha(RUNS / "published.pt")},
-        "files": {p.name: {"bytes": p.stat().st_size, "sha256": sha(p)} for p in files},
+        "files": {rel(p): {"bytes": p.stat().st_size, "sha256": sha(p)} for p in files},
     }, indent=1) + "\n")
     print(f"{MANIFEST.relative_to(data.ROOT)}: {len(files)} files")
 
@@ -221,7 +231,7 @@ def verify() -> None:
     print("manifest")
     man = json.loads(MANIFEST.read_text())
     listed = set(man["files"])
-    present = {p.name for p in PUBLISHED.iterdir() if p.is_file() and p != MANIFEST}
+    present = {rel(p) for p in published_files()}
     for name in sorted(listed | present):
         f = man["files"].get(name)
         if name not in present:
@@ -237,6 +247,16 @@ def verify() -> None:
         fail("metrics.json and manifest.json name different checkpoints")
     else:
         ok("metrics.json and the ONNX model come from the same checkpoint")
+
+    print("the demo's bundled images")
+    from cnndemo.samples import SAMPLES, png_pixels
+    golden = {g["name"]: g for g in json.loads(GOLDEN.read_text())["probes"]}
+    pngs = sorted(SAMPLES.glob("*.png"))
+    bad = [p.name for p in pngs if pixel_sha(png_pixels(p)) != golden[p.stem]["pixel_sha256"]]
+    if len(pngs) != len(data.CLASSES) or bad:
+        fail(f"samples/: {len(pngs)} PNGs; decoded pixels differ from golden.json's for {bad}")
+    else:
+        ok(f"samples/: {len(pngs)} PNGs, each decoding to its golden probe's pixels")
 
     print("the ONNX graph")
     import onnx

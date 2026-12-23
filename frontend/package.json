@@ -1,0 +1,23 @@
+{
+  "name": "cnndemo-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The cnndemo browser demo: the fine-tuned ResNet-18 in onnxruntime-web, offline.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "record": "STAGE3_RECORD=1 vitest run"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

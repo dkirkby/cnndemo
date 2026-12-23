@@ -1,0 +1,573 @@
+{
+ "about": "UC Merced test images bundled with the browser demo (never trained on), and the unmodified torchvision ResNet-18's ImageNet top 5 for each, with the published model's preprocessing (whole square resized to 224).",
+ "credit": "UC Merced Land Use dataset (Yang & Newsam, ACM SIGSPATIAL 2010), from USGS National Map orthoimagery. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+ "samples": [
+  {
+   "name": "agricultural",
+   "file": "samples/agricultural.png",
+   "source": "agricultural/agricultural07.tif",
+   "original_top5": [
+    [
+     "window screen",
+     0.3563
+    ],
+    [
+     "radiator",
+     0.2772
+    ],
+    [
+     "fire screen",
+     0.0259
+    ],
+    [
+     "window shade",
+     0.0242
+    ],
+    [
+     "loudspeaker",
+     0.0236
+    ]
+   ]
+  },
+  {
+   "name": "airplane",
+   "file": "samples/airplane.png",
+   "source": "airplane/airplane01.tif",
+   "original_top5": [
+    [
+     "park bench",
+     0.1345
+    ],
+    [
+     "warplane",
+     0.09
+    ],
+    [
+     "aircraft carrier",
+     0.0568
+    ],
+    [
+     "bobsled",
+     0.0404
+    ],
+    [
+     "worm fence",
+     0.0332
+    ]
+   ]
+  },
+  {
+   "name": "baseballdiamond",
+   "file": "samples/baseballdiamond.png",
+   "source": "baseballdiamond/baseballdiamond02.tif",
+   "original_top5": [
+    [
+     "gong",
+     0.1403
+    ],
+    [
+     "chime",
+     0.077
+    ],
+    [
+     "sombrero",
+     0.0706
+    ],
+    [
+     "megalith",
+     0.0669
+    ],
+    [
+     "toilet seat",
+     0.0564
+    ]
+   ]
+  },
+  {
+   "name": "beach",
+   "file": "samples/beach.png",
+   "source": "beach/beach00.tif",
+   "original_top5": [
+    [
+     "dam",
+     0.6561
+    ],
+    [
+     "fireboat",
+     0.0685
+    ],
+    [
+     "cliff",
+     0.0683
+    ],
+    [
+     "breakwater",
+     0.0595
+    ],
+    [
+     "fountain",
+     0.0425
+    ]
+   ]
+  },
+  {
+   "name": "buildings",
+   "file": "samples/buildings.png",
+   "source": "buildings/buildings06.tif",
+   "original_top5": [
+    [
+     "switch",
+     0.0968
+    ],
+    [
+     "garbage truck",
+     0.0924
+    ],
+    [
+     "dumbbell",
+     0.0236
+    ],
+    [
+     "carpenter's kit",
+     0.0233
+    ],
+    [
+     "rocking chair",
+     0.0226
+    ]
+   ]
+  },
+  {
+   "name": "chaparral",
+   "file": "samples/chaparral.png",
+   "source": "chaparral/chaparral00.tif",
+   "original_top5": [
+    [
+     "poncho",
+     0.3612
+    ],
+    [
+     "dishrag",
+     0.1115
+    ],
+    [
+     "stole",
+     0.041
+    ],
+    [
+     "cardigan",
+     0.0405
+    ],
+    [
+     "handkerchief",
+     0.0373
+    ]
+   ]
+  },
+  {
+   "name": "denseresidential",
+   "file": "samples/denseresidential.png",
+   "source": "denseresidential/denseresidential01.tif",
+   "original_top5": [
+    [
+     "cassette",
+     0.3199
+    ],
+    [
+     "assault rifle",
+     0.1817
+    ],
+    [
+     "rifle",
+     0.112
+    ],
+    [
+     "dumbbell",
+     0.0457
+    ],
+    [
+     "carpenter's kit",
+     0.0455
+    ]
+   ]
+  },
+  {
+   "name": "forest",
+   "file": "samples/forest.png",
+   "source": "forest/forest00.tif",
+   "original_top5": [
+    [
+     "coral reef",
+     0.066
+    ],
+    [
+     "sea snake",
+     0.038
+    ],
+    [
+     "valley",
+     0.0208
+    ],
+    [
+     "eel",
+     0.0184
+    ],
+    [
+     "volcano",
+     0.0153
+    ]
+   ]
+  },
+  {
+   "name": "freeway",
+   "file": "samples/freeway.png",
+   "source": "freeway/freeway03.tif",
+   "original_top5": [
+    [
+     "dam",
+     0.3204
+    ],
+    [
+     "worm fence",
+     0.1037
+    ],
+    [
+     "thatch",
+     0.0779
+    ],
+    [
+     "cassette",
+     0.0398
+    ],
+    [
+     "wreck",
+     0.0224
+    ]
+   ]
+  },
+  {
+   "name": "golfcourse",
+   "file": "samples/golfcourse.png",
+   "source": "golfcourse/golfcourse00.tif",
+   "original_top5": [
+    [
+     "coral reef",
+     0.1072
+    ],
+    [
+     "sea snake",
+     0.0733
+    ],
+    [
+     "sea cucumber",
+     0.0588
+    ],
+    [
+     "volcano",
+     0.0285
+    ],
+    [
+     "eel",
+     0.025
+    ]
+   ]
+  },
+  {
+   "name": "harbor",
+   "file": "samples/harbor.png",
+   "source": "harbor/harbor03.tif",
+   "original_top5": [
+    [
+     "oboe",
+     0.4867
+    ],
+    [
+     "abacus",
+     0.0833
+    ],
+    [
+     "flute",
+     0.0556
+    ],
+    [
+     "hair slide",
+     0.0526
+    ],
+    [
+     "bolo tie",
+     0.0494
+    ]
+   ]
+  },
+  {
+   "name": "intersection",
+   "file": "samples/intersection.png",
+   "source": "intersection/intersection04.tif",
+   "original_top5": [
+    [
+     "fountain",
+     0.3735
+    ],
+    [
+     "mosque",
+     0.0583
+    ],
+    [
+     "balloon",
+     0.0552
+    ],
+    [
+     "palace",
+     0.0375
+    ],
+    [
+     "parachute",
+     0.0334
+    ]
+   ]
+  },
+  {
+   "name": "mediumresidential",
+   "file": "samples/mediumresidential.png",
+   "source": "mediumresidential/mediumresidential02.tif",
+   "original_top5": [
+    [
+     "monastery",
+     0.1314
+    ],
+    [
+     "cliff dwelling",
+     0.0946
+    ],
+    [
+     "triumphal arch",
+     0.0675
+    ],
+    [
+     "castle",
+     0.0664
+    ],
+    [
+     "jigsaw puzzle",
+     0.044
+    ]
+   ]
+  },
+  {
+   "name": "mobilehomepark",
+   "file": "samples/mobilehomepark.png",
+   "source": "mobilehomepark/mobilehomepark01.tif",
+   "original_top5": [
+    [
+     "syringe",
+     0.3376
+    ],
+    [
+     "street sign",
+     0.05
+    ],
+    [
+     "maze",
+     0.047
+    ],
+    [
+     "bell cote",
+     0.0392
+    ],
+    [
+     "crane",
+     0.0272
+    ]
+   ]
+  },
+  {
+   "name": "overpass",
+   "file": "samples/overpass.png",
+   "source": "overpass/overpass02.tif",
+   "original_top5": [
+    [
+     "organ",
+     0.0925
+    ],
+    [
+     "turnstile",
+     0.0562
+    ],
+    [
+     "grand piano",
+     0.0406
+    ],
+    [
+     "freight car",
+     0.0399
+    ],
+    [
+     "steel drum",
+     0.0353
+    ]
+   ]
+  },
+  {
+   "name": "parkinglot",
+   "file": "samples/parkinglot.png",
+   "source": "parkinglot/parkinglot01.tif",
+   "original_top5": [
+    [
+     "remote control",
+     0.2254
+    ],
+    [
+     "scoreboard",
+     0.0672
+    ],
+    [
+     "maze",
+     0.0639
+    ],
+    [
+     "abacus",
+     0.0429
+    ],
+    [
+     "modem",
+     0.0414
+    ]
+   ]
+  },
+  {
+   "name": "river",
+   "file": "samples/river.png",
+   "source": "river/river00.tif",
+   "original_top5": [
+    [
+     "nematode",
+     0.1136
+    ],
+    [
+     "cliff",
+     0.1027
+    ],
+    [
+     "valley",
+     0.0868
+    ],
+    [
+     "volcano",
+     0.0527
+    ],
+    [
+     "electric ray",
+     0.043
+    ]
+   ]
+  },
+  {
+   "name": "runway",
+   "file": "samples/runway.png",
+   "source": "runway/runway22.tif",
+   "original_top5": [
+    [
+     "solar dish",
+     0.7183
+    ],
+    [
+     "doormat",
+     0.0216
+    ],
+    [
+     "ashcan",
+     0.018
+    ],
+    [
+     "sliding door",
+     0.0178
+    ],
+    [
+     "crutch",
+     0.0119
+    ]
+   ]
+  },
+  {
+   "name": "sparseresidential",
+   "file": "samples/sparseresidential.png",
+   "source": "sparseresidential/sparseresidential03.tif",
+   "original_top5": [
+    [
+     "barber chair",
+     0.1191
+    ],
+    [
+     "tractor",
+     0.0741
+    ],
+    [
+     "jeep",
+     0.0491
+    ],
+    [
+     "half track",
+     0.0413
+    ],
+    [
+     "traffic light",
+     0.0368
+    ]
+   ]
+  },
+  {
+   "name": "storagetanks",
+   "file": "samples/storagetanks.png",
+   "source": "storagetanks/storagetanks00.tif",
+   "original_top5": [
+    [
+     "hard disc",
+     0.5015
+    ],
+    [
+     "toilet seat",
+     0.104
+    ],
+    [
+     "digital watch",
+     0.0255
+    ],
+    [
+     "oxygen mask",
+     0.0246
+    ],
+    [
+     "analog clock",
+     0.02
+    ]
+   ]
+  },
+  {
+   "name": "tenniscourt",
+   "file": "samples/tenniscourt.png",
+   "source": "tenniscourt/tenniscourt03.tif",
+   "original_top5": [
+    [
+     "jeep",
+     0.152
+    ],
+    [
+     "space shuttle",
+     0.0998
+    ],
+    [
+     "hand-held computer",
+     0.0845
+    ],
+    [
+     "solar dish",
+     0.0761
+    ],
+    [
+     "dam",
+     0.0628
+    ]
+   ]
+  }
+ ]
+}
