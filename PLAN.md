@@ -587,15 +587,31 @@ The README for students covers:
     so that students see both set-ups on their own machines;
   - **(c) the probe in class, and the full fine-tune as homework.**
 
-  Stage 0's timings on a slower machine should confirm (b) before it is
-  final.
+  **Measured, 22 December 2026 (`notes/bench/`), confirming (b).** The
+  in-class recipe (probe at 224, then 5 epochs at 128):
+
+  | Mac | macOS | GPU: probe + 5 epochs | CPU only: probe + 1 epoch | all of `bench` |
+  | --- | --- | ---: | ---: | ---: |
+  | M1, 16 GB (MacBookPro17,1) | 26.7.3 | 10 s + 35 s | 43 s + 35 s | 2.2 min |
+  | M1 Max, 64 GB (MacBookPro18,4) | 15.3.2 | 20 s + 76 s | 51 s + 34 s | 3.2 min |
+
+  The M1 Max was rerun idle at 16:50 and matched its 15:27 run, so the
+  slower GPU is not load. The base M1 is 2.6x faster per GPU epoch
+  (5.2 s against 13.2 s); the likely cause is macOS 26's Metal against
+  15.3's (PyTorch's MPS backend runs on the OS's MPSGraph), not tested.
+  Test accuracies are identical on both (probe 93.6%, fine-tune 95.5%).
+
+  So the whole recipe takes under 2 minutes on the GPU of every Mac
+  measured, and about 3 minutes on the CPU alone (probe plus 5 epochs of
+  about 35 s). Not yet measured: an 8 GB Mac, an Intel Mac (no PyTorch
+  2.15 build), Windows and Linux.
 
 **Still open:**
 
 - **Downloads still to approve:** each everyday sample photo, when Stage 3
   needs it. UC Merced and the ResNet-18 weights are approved.
-- **The input size S, 128 or 224.** E-C decides it. The ImageNet head
-  favours 224 (§5.7).
+- ~~The input size S, 128 or 224.~~ **224**, decided by the instructor
+  after E-C (Stage 1); the published model is trained at 224.
 
 ## 10. Risks
 

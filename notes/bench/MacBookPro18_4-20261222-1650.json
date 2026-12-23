@@ -1,0 +1,71 @@
+{
+ "machine": {
+  "system": "Darwin",
+  "release": "24.3.0",
+  "machine": "arm64",
+  "python": "3.12.13",
+  "torch": "2.15.0",
+  "cpus": 10,
+  "mps": true,
+  "cuda": false,
+  "macos": "15.3.2",
+  "model": "MacBookPro18,4",
+  "chip": "Apple M1 Max",
+  "memory_gb": 64,
+  "performance_cores": "8",
+  "efficiency_cores": "2"
+ },
+ "date": "2026-12-22T16:47",
+ "load_seconds": 1.9,
+ "gpu_probe": {
+  "device": "mps",
+  "size": 224,
+  "seconds": 20.0,
+  "feature_seconds_train_val": 15.1,
+  "C": 0.1,
+  "test": 0.9357,
+  "test_se": 0.012
+ },
+ "gpu_finetune": {
+  "device": "mps",
+  "size": 128,
+  "epochs": 5,
+  "seconds": 73.8,
+  "training_seconds": 66.1,
+  "epoch_seconds": [
+   13.4,
+   13.2,
+   13.2,
+   13.2,
+   13.1
+  ],
+  "test": 0.9548,
+  "test_se": 0.0101
+ },
+ "cpu_probe": {
+  "device": "cpu",
+  "size": 224,
+  "seconds": 51.3,
+  "feature_seconds_train_val": 40.2,
+  "C": 0.1,
+  "test": 0.9357,
+  "test_se": 0.012
+ },
+ "cpu_finetune_one_epoch": {
+  "device": "cpu",
+  "size": 128,
+  "epochs": 1,
+  "seconds": 44.8,
+  "training_seconds": 33.5,
+  "epoch_seconds": [
+   33.5
+  ],
+  "test": 0.8952,
+  "test_se": 0.0149
+ },
+ "onnx": {
+  "one_thread_ms": 47.4,
+  "all_threads_ms": 13.3
+ },
+ "total_seconds": 194.8
+}

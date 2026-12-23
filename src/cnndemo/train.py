@@ -161,7 +161,8 @@ def probe(train: Split, val: Split, *, size: int, device: str = "cpu", seed: int
     t_feat = time.perf_counter() - t0
     best = None
     for C in (0.001, 0.01, 0.1, 1.0, 10.0, 100.0):
-        clf = LogisticRegression(C=C, max_iter=5000).fit(ftr.numpy(), train.y.numpy())
+        # sklearn 1.10 renamed C to alpha = 1/C, with identical results
+        clf = LogisticRegression(alpha=1 / C, max_iter=5000).fit(ftr.numpy(), train.y.numpy())
         v = clf.score(fval.numpy(), val.y.numpy())
         if best is None or v > best[1]:
             best = (C, v, clf)

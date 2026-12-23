@@ -79,9 +79,36 @@ This runs the recipe a student will run in class, on the Apple GPU:
 - then five epochs of full fine-tuning at 128 pixels.
 
 It then runs the same on the CPU alone (the probe, and one epoch), and times
-the browser model. It takes 5–15 minutes. The results go in
+the browser model. It took 2–3.5 minutes on the two Macs measured so far. The results go in
 `notes/bench/<Mac model>-<date>.json`. The file records the Mac's model,
 chip, memory and macOS version, but not its name.
+
+### Cleaning up
+
+Everything cnndemo wrote is in two places: its own folder, and one file in
+PyTorch's cache. From the folder that **contains** `cnndemo`:
+
+```
+rm -rf cnndemo
+rm ~/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+```
+
+The first line removes the environment (`.venv/`, about 1 GB), the images
+(`data/`, 740 MB) and anything you trained (`runs/`). The second removes
+ResNet-18's weights (45 MB); skip it if another project of yours uses them.
+
+uv keeps a copy of every package it downloaded, about as large as `.venv`,
+and the Python it installed, if it installed one. If you use uv for nothing
+else, remove those, and then uv itself:
+
+```
+uv cache clean
+rm -rf "$(uv python dir)" "$(uv tool dir)"
+rm ~/.local/bin/uv ~/.local/bin/uvx
+```
+
+Run them in that order: the first two need uv. If you installed uv with
+Homebrew, use `brew uninstall uv` for the last line instead.
 
 ## The full pipeline (instructor)
 
