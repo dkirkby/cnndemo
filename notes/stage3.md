@@ -11,9 +11,9 @@ model. The golden-probe test passes in Node: 23 of 23 probes, largest logit
 difference 3.51 × 10⁻⁵ against a tolerance of 10⁻⁴, the same as Python's
 onnxruntime. The page runs the same check in the browser, from a button, and
 it passed in Chrome with 4 threads (local server) and with 1 thread (a plain
-static server under a subpath, as GitHub Pages serves it). **Not yet done**
-for the exit: Safari, by hand, and Pages itself, which needs the model
-committed (Stage 5).
+static server under a subpath, as GitHub Pages serves it). The instructor then
+checked it by hand in Chrome and Safari, and with the network off (§4).
+**Left for Stage 5:** Pages itself, which needs the model committed.
 
 ## 1. What was built
 
@@ -69,8 +69,12 @@ stays storage tanks at all four quarter turns.
 
 ## 4. Still to do for the exit
 
-- Safari, by hand: the page, the self-test, an upload.
+- ~~Chrome, by hand~~: **done by the instructor**, 22 December 2026, with
+  `npm run preview`: "everything looks good in chrome".
+
+- ~~Safari, by hand~~: **checks pass**, instructor, 22 December 2026.
+- ~~`npm run preview` with the network off~~: **passes**, instructor,
+  22 December 2026.
 - Pages, online: needs the model committed (Stage 5), and Pages set to
-  "GitHub Actions" in the repo's settings.
-- The lecture laptop: `npm run preview` with the network off, in the browser
-  the hall uses.
+  "GitHub Actions" in the repo's settings. **This is the one exit item left,
+  and it moves to Stage 5.**

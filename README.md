@@ -5,9 +5,10 @@ from the **UC Merced Land Use** dataset, and running the result in a browser,
 offline. A case study for lecture 4 of *Neural Networks and Deep Learning*
 (UCI, MS Applied AI for Science).
 
-**Status: Stage 3 built** — the pipeline, experiments E-A to E-E, the
-ONNX export, and the browser demo in `frontend/`; Safari and Pages still to
-check (`notes/stage3.md`). See [`PLAN.md`](PLAN.md) for the design, and
+**Status: Stage 3 done** — the pipeline, experiments E-A to E-E, the
+ONNX export, and the browser demo in `frontend/`, checked in Chrome and
+Safari and offline; it goes online on GitHub Pages at Stage 5
+(`notes/stage3.md`). See [`PLAN.md`](PLAN.md) for the design, and
 [`notes/`](notes/) for what each stage measured.
 
 ## On your own laptop
