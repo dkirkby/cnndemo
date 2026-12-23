@@ -5,10 +5,9 @@ from the **UC Merced Land Use** dataset, and running the result in a browser,
 offline. A case study for lecture 4 of *Neural Networks and Deep Learning*
 (UCI, MS Applied AI for Science).
 
-**Status: Stage 3 done** — the pipeline, experiments E-A to E-E, the
-ONNX export, and the browser demo in `frontend/`, checked in Chrome and
-Safari and offline; it goes online on GitHub Pages at Stage 5
-(`notes/stage3.md`). See [`PLAN.md`](PLAN.md) for the design, and
+**Status: Stage 4 done** — the pipeline, experiments E-A to E-E, the ONNX
+export, the browser demo in `frontend/` (online on GitHub Pages at Stage 5),
+and the student notebook, `notebooks/finetune.ipynb` (`notes/stage4.md`). See [`PLAN.md`](PLAN.md) for the design, and
 [`notes/`](notes/) for what each stage measured.
 
 ## On your own laptop
@@ -18,9 +17,9 @@ Safari and offline; it goes online on GitHub Pages at Stage 5
 - **A Mac with Apple silicon** (M1 or later) **and macOS 14 or later.**
   PyTorch 2.15 publishes no build for Intel Macs, or for older macOS.
   Windows and Linux will be covered later; they are not tested yet.
-- **About 2 GB of disk:** 1 GB for the Python environment, 740 MB for the
+- **About 2 GB of disk:** 1.2 GB for the Python environment, 740 MB for the
   images (the zip and its contents), 45 MB for the network's weights.
-- **About 600 MiB of downloads** in all. Each one is listed below, and the
+- **About 650 MiB of downloads** in all. Each one is listed below, and the
   two big files are named, with their sizes, before anything downloads.
 - **git**: on a Mac, `xcode-select --install` provides it.
 
@@ -49,7 +48,8 @@ uv sync
 uv downloads:
 
 - Python 3.12, about 20 MiB, if you do not have it;
-- the packages pinned in `uv.lock`, about 225 MiB, most of it PyTorch.
+- the packages pinned in `uv.lock`, about 270 MiB, most of it PyTorch;
+  JupyterLab and matplotlib, for the notebook, are about 60 MiB of that.
 
 Everything goes in `.venv/` inside the repo, and nothing else on your
 computer changes. Every command below starts with `uv run`, which uses that
@@ -85,6 +85,18 @@ the browser model. It took 2–3.5 minutes on the two Macs measured so far. The 
 `notes/bench/<Mac model>-<date>.json`. The file records the Mac's model,
 chip, memory and macOS version, but not its name.
 
+**6. The case study notebook:**
+
+```
+uv run jupyter lab notebooks/finetune.ipynb
+```
+
+JupyterLab opens in your browser. Run the cells in order: a linear probe, a
+five-epoch full fine-tune, what the model gets wrong, your results against
+the instructor's, and what fine-tuning did to ResNet-18's ImageNet answers.
+Its last, optional section exports your model so the browser demo can run it
+(see "The browser demo" below; it needs Node.js).
+
 ### Cleaning up
 
 Everything cnndemo wrote is in two places: its own folder, and one file in
@@ -95,7 +107,7 @@ rm -rf cnndemo
 rm ~/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
 ```
 
-The first line removes the environment (`.venv/`, about 1 GB), the images
+The first line removes the environment (`.venv/`, about 1.2 GB), the images
 (`data/`, 740 MB) and anything you trained (`runs/`). The second removes
 ResNet-18's weights (45 MB); skip it if another project of yours uses them.
 

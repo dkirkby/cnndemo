@@ -54,6 +54,10 @@
   <div class="controls">
     <button id="selftest" type="button" disabled>Check against PyTorch</button>
     <span id="selftest-result"></span>
+    <label class="own-model">Your own model
+      <input id="model-file" type="file" accept=".onnx">
+    </label>
+    <span id="model-name" class="dim small"></span>
   </div>
   <p id="credit" class="dim small"></p>
   <p class="dim small">Model: torchvision's ResNet-18 ImageNet weights, fine-tuned for

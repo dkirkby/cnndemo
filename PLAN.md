@@ -503,8 +503,8 @@ time Stage 0 measured. Its steps:
 2. Replace it with a 21-class layer, and count the parameters.
 3. **Linear probe:** frozen features, then `LogisticRegression`. Record the
    test accuracy, with its standard error.
-4. **Full fine-tune:** five epochs at 128, on CPU or `mps`. Whether this runs
-   in class or as homework is open (§9).
+4. **Full fine-tune:** five epochs at 128, on CPU or `mps`. **In class**:
+   option (b) of §9, confirmed by the 22 December measurements.
 5. Confusion matrix.
 6. **Compare with the instructor's published model**, read from
    `published/metrics.json`, with error bars.

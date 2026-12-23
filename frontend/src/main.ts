@@ -27,6 +27,9 @@ let modelBytes: Uint8Array | null = null;
 let session: ort.InferenceSession | null = null;
 let current: { pixels: Pixels; sample: Sample | null; turns: number; label: string } | null = null;
 let lastMs = 0;
+let modelName = "the published model";
+let hasImagenet = true;
+let resizeNote = "resized to 224 × 224 inside the model";
 
 const json = async <T>(path: string): Promise<T> => (await fetch(path)).json() as Promise<T>;
 const pct = (p: number) => (p < 0.0005 ? "<0.1" : (100 * p).toFixed(1)) + "%";
@@ -38,7 +41,7 @@ function setStatus(text: string, error = false) {
 
 function describeBackend(): string {
   const n = ort.env.wasm.numThreads ?? 1;
-  return `WebAssembly, ${n} thread${n === 1 ? "" : "s"}`;
+  return `${modelName} · WebAssembly, ${n} thread${n === 1 ? "" : "s"}`;
 }
 
 async function fetchModel(): Promise<Uint8Array> {
@@ -70,7 +73,38 @@ async function run(p: Pixels): Promise<Logits> {
   const t0 = performance.now();
   const out = await session!.run({ pixels: new ort.Tensor("uint8", p.data, [1, 3, p.h, p.w]) });
   lastMs = performance.now() - t0;
-  return { landuse: out.landuse.data as Float32Array, imagenet: out.imagenet.data as Float32Array };
+  return {
+    landuse: out.landuse.data as Float32Array,
+    imagenet: (out.imagenet?.data as Float32Array | undefined) ?? new Float32Array(0),
+  };
+}
+
+/** A student's model, exported by the notebook's section 8 (Stage 4): same interface. */
+async function ownModel(file: File) {
+  const out = $("selftest-result");
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const next = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+    if (!next.inputNames.includes("pixels") || !next.outputNames.includes("landuse"))
+      throw new Error(`expected input "pixels" and output "landuse"; it has ${next.inputNames} -> ${next.outputNames}`);
+    const probe = await next.run({ pixels: new ort.Tensor("uint8", new Uint8Array(3 * 64 * 64), [1, 3, 64, 64]) });
+    if (probe.landuse.dims.at(-1) !== landuseClasses.length)
+      throw new Error(`its land-use output has ${probe.landuse.dims.at(-1)} classes, not ${landuseClasses.length}`);
+    await session?.release();
+    session = next;
+    hasImagenet = next.outputNames.includes("imagenet");
+    modelName = `your model (${file.name})`;
+    resizeNote = "resized inside the model to the size it was trained at";
+    $("model-name").textContent = "Reload the page to return to the published model.";
+    selftestBtn.disabled = true;
+    selftestBtn.title = "The golden probes are the published model's: they do not apply to yours.";
+    out.className = "";
+    out.textContent = "";
+    if (current) await classify();
+    else setStatus(`Ready: ${describeBackend()}. Pick an image.`);
+  } catch (e) {
+    setStatus(`Could not use ${file.name} as a model: ${e}. Still on ${describeBackend()}.`, true);
+  }
 }
 
 // ------------------------------------------------------------------ display
@@ -111,7 +145,8 @@ async function classify() {
   strong.textContent = pretty(landuseClasses[k]);
   $("landuse-top").append(strong, ` ${pct(land[k])}`);
   bars($("landuse"), landuseClasses.map((c, i) => ({ label: pretty(c), p: land[i] })), k);
-  bars($("imagenet"), topk(inet, 5).map((t) => ({ label: imagenetClasses[t.index], p: t.p })), 0);
+  if (hasImagenet) bars($("imagenet"), topk(inet, 5).map((t) => ({ label: imagenetClasses[t.index], p: t.p })), 0);
+  else $("imagenet").textContent = "This model has no ImageNet output.";
 
   const orig = $("original");
   if (sample) {
@@ -123,7 +158,7 @@ async function classify() {
   }
   const turned = turns % 4 ? `, turned ${90 * (turns % 4)}°` : "";
   $("caption").textContent = `${current.label}${turned}`;
-  setStatus(`${describeBackend()} · ${lastMs.toFixed(0)} ms for this image · ${pixels.w} × ${pixels.h} pixels in, resized to 224 × 224 inside the model`);
+  setStatus(`${describeBackend()} · ${lastMs.toFixed(0)} ms for this image · ${pixels.w} × ${pixels.h} pixels in, ${resizeNote}`);
 }
 
 function show(pixels: Pixels, sample: Sample | null, label: string) {
@@ -186,6 +221,8 @@ function wireInputs() {
     void classify();
   });
   selftestBtn.addEventListener("click", () => void selfTest());
+  const modelFile = $<HTMLInputElement>("model-file");
+  modelFile.addEventListener("change", () => modelFile.files?.[0] && void ownModel(modelFile.files[0]));
 }
 
 /** The golden probes, through this browser's backend: the page checks itself. */

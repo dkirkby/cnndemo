@@ -108,18 +108,27 @@ def rounded(v: torch.Tensor) -> list[float]:
 # export
 # --------------------------------------------------------------------------
 
-def export() -> None:
-    model = published_model()
-    PUBLISHED.mkdir(exist_ok=True)
+def to_onnx(model: Exported, path: Path) -> None:
+    """One ONNX file with the published interface: uint8 pixels (N, 3, H, W) ->
+    landuse, imagenet. Used for the published model, and by the notebook for a
+    student's own (Stage 4), which the demo page then loads. Exported on the
+    CPU, wherever the model was trained."""
+    model = model.cpu().eval()
     example = torch.zeros(2, 3, 256, 256, dtype=torch.uint8)
     dims = {0: torch.export.Dim("N", min=1, max=1024),
             2: torch.export.Dim("H", min=16, max=MAX_SIDE),
             3: torch.export.Dim("W", min=16, max=MAX_SIDE)}
-    torch.onnx.export(model, (example,), MODEL, dynamo=True, external_data=False,
+    torch.onnx.export(model, (example,), path, dynamo=True, external_data=False,
                       opset_version=OPSET, input_names=["pixels"],
                       output_names=["landuse", "imagenet"], dynamic_shapes={"pixels": dims},
                       verbose=False)
-    strip_metadata(MODEL)
+    strip_metadata(path)
+
+
+def export() -> None:
+    model = published_model()
+    PUBLISHED.mkdir(exist_ok=True)
+    to_onnx(model, MODEL)
     print(f"{MODEL.relative_to(data.ROOT)}: {MODEL.stat().st_size:,} bytes")
 
     cats = models.ResNet18_Weights.DEFAULT.meta["categories"]

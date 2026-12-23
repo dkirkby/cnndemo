@@ -43,5 +43,7 @@ button:disabled { opacity: .5; cursor: default; }
 
 footer { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: .8rem; }
 .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.own-model { font-size: .9rem; }
+.own-model input { font-size: .8rem; }
 #selftest-result.ok { color: #2d6a3a; }
 #selftest-result.bad { color: var(--warn); }

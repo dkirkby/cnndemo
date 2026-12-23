@@ -1,0 +1,31 @@
+{
+ "about": "Stage 4: what notebooks/finetune.ipynb printed when run end to end (tests/test_notebook.py), extracted by notes/stage4.py.",
+ "device": "mps",
+ "machine": "arm64",
+ "mac": "15.3.2",
+ "parameters": {
+  "resnet18": 11689512,
+  "imagenet_fc": 513000,
+  "with_21_class_fc": 11187285,
+  "new_fc": 10773
+ },
+ "probe_224": {
+  "test": 0.936,
+  "test_se": 0.012,
+  "seconds": 16.3
+ },
+ "finetune_128_5_epochs": {
+  "test": 0.955,
+  "test_se": 0.01,
+  "epoch_seconds": [
+   12.7,
+   12.9,
+   12.8,
+   13.1,
+   13.4
+  ],
+  "training_seconds": 64.9
+ },
+ "imagenet_unchanged_percent": 2.6,
+ "onnx_mb": 46.8
+}

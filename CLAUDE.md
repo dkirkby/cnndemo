@@ -5,10 +5,10 @@ and running the result in a browser, offline. A case study for lecture 4 of
 *Neural Networks and Deep Learning* (UCI). The lectures repo,
 `../../lectures`, reads this repo's `published/` snapshot read-only.
 
-## Status: Stage 3 done (`notes/stage3.md`; Pages online waits for Stage 5); Stage 4, the student notebook, is next
+## Status: Stage 4 done (`notes/stage4.md`); Stage 5, publish, is next (it also takes Pages online)
 
 `PLAN.md` is the design; **read it before writing anything**. Its §9
-decisions are settled. `notes/stage0.md` to `notes/stage3.md` record what
+decisions are settled. `notes/stage0.md` to `notes/stage4.md` record what
 each stage measured and where it changed the plan (Stage 1 chose S = 224);
 where they disagree with the plan, the notes are newer.
 
@@ -26,7 +26,9 @@ where they disagree with the plan, the notes are newer.
   `model.py`; `cnndemo data` asks before fetching them), and onnx,
   onnxruntime and onnxscript with their dependencies; the npm packages
   onnxruntime-web, vite, typescript and vitest with theirs (`frontend/`,
-  22 December 2026). No everyday photos yet: each needs approval.
+  22 December 2026); jupyterlab and matplotlib, and nbclient in the dev
+  group, with their dependencies (Stage 4, 22 December 2026). No everyday
+  photos yet: each needs approval.
 - **`data/` and `runs/` are never committed.** `splits/` is, and it is the
   contract: every stage, and every student, uses those exact files.
 - **The 47 MB ONNX file is committed once**, at Stage 5, when final.
@@ -46,6 +48,7 @@ where they disagree with the plan, the notes are newer.
 | `src/cnndemo/experiments.py` | E-A to E-E, the published model, `published/metrics.json` |
 | `src/cnndemo/export.py` | the ONNX model (preprocessing in the graph), golden probes, manifest; `verify` |
 | `src/cnndemo/samples.py` | the demo's 21 bundled PNGs (golden.json's whole-image probes) and the original model's top 5 for each |
+| `notebooks/finetune.ipynb` | the student case study (Stage 4), committed without outputs; `CNNDEMO_NOTEBOOK=1 uv run pytest tests/test_notebook.py` runs it end to end, then `notes/stage4.py` writes `notes/stage4.json` |
 | `frontend/` | the browser demo: Vite + TypeScript + onnxruntime-web (WebAssembly only); `npm test` runs the golden probes in Node; `npm run record` writes `notes/stage3.json` |
 | `src/cnndemo/bench.py` | `cnndemo bench`: times the in-class recipe on a laptop → `notes/bench/<model>-<date>.json` |
 | `src/cnndemo/cli.py` | `uv run cnndemo data / train / experiments / published / evaluate / export / samples / verify / all / bench` |
