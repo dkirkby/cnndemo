@@ -5,7 +5,7 @@ and running the result in a browser, offline. A case study for lecture 4 of
 *Neural Networks and Deep Learning* (UCI). The lectures repo,
 `../../lectures`, reads this repo's `published/` snapshot read-only.
 
-## Status: Stage 5, publish, in progress (`notes/stage5.md`)
+## Status: published, v1.0.0 (`notes/stage5.md`); the demo is at https://dkirkby.github.io/cnndemo/
 
 `PLAN.md` is the design; **read it before writing anything**. Its §9
 decisions are settled. `notes/stage0.md` to `notes/stage4.md` record what
