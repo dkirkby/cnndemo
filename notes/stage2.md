@@ -190,15 +190,24 @@ A slower laptop's timings decide the in-class recipe (`PLAN.md` §9, option
   PyTorch's CPU index.
 
 **Baseline**, on this M1 Max, from
-[`bench/MacBookPro18_4-20261222-1530.json`](bench/MacBookPro18_4-20261222-1530.json):
+[`bench/MacBookPro18_4-20261223-1654.json`](bench/MacBookPro18_4-20261223-1654.json)
+(23 December, after a restart):
 
 | | GPU (`mps`) | CPU alone |
 | --- | --- | --- |
-| linear probe at 224, test accuracy included | 20 s, 93.6% | 50 s |
-| full fine-tune at 128, five epochs | 1.3 min, 95.5% | about 2.8 min (one epoch: 33 s) |
-| time per epoch | 14, 14, 14, 14, 13 s | |
-| onnxruntime at 224, per image | 46.9 ms on one thread, 13.0 ms on all | |
+| linear probe at 224, test accuracy included | 3.4 s, 93.6% | 52 s |
+| full fine-tune at 128, five epochs | 11 s, 95.5% | about 2.9 min (one epoch: 35 s) |
+| time per epoch | 2.3, 1.9, 1.9, 1.9, 1.9 s | |
+| onnxruntime at 224, per image | 48.2 ms on one thread, 13.4 ms on all | |
 
-The whole benchmark took 3.3 minutes. The recipe on the GPU, probe plus five
-epochs, takes **under 2 minutes** here. A slower laptop's file, put beside
+The whole benchmark took 2.0 minutes. The recipe on the GPU, probe plus five
+epochs, takes **about 15 seconds** here. A slower laptop's file, put beside
 this one, decides whether option (b) fits in class.
+
+The first two runs, on 22 December
+([15:30](bench/MacBookPro18_4-20261222-1530.json), and idle at
+[16:50](bench/MacBookPro18_4-20261222-1650.json)), were about 7x slower on
+the GPU: 13–14 s per epoch, 1.3 minutes for the fine-tune, 3.3 minutes for
+the whole benchmark. macOS and torch were the same, and the CPU and
+onnxruntime times matched 23 December's. A restart cleared it; the cause is
+not known. `PLAN.md` §9 compares the Macs.

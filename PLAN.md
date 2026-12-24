@@ -589,24 +589,30 @@ The README for students covers:
     so that students see both set-ups on their own machines;
   - **(c) the probe in class, and the full fine-tune as homework.**
 
-  **Measured, 22 December 2026 (`notes/bench/`), confirming (b).** The
+  **Measured, 22–23 December 2026 (`notes/bench/`), confirming (b).** The
   in-class recipe (probe at 224, then 5 epochs at 128):
 
   | Mac | macOS | GPU: probe + 5 epochs | CPU only: probe + 1 epoch | all of `bench` |
   | --- | --- | ---: | ---: | ---: |
   | M1, 16 GB (MacBookPro17,1) | 26.7.3 | 10 s + 35 s | 43 s + 35 s | 2.2 min |
-  | M1 Max, 64 GB (MacBookPro18,4) | 15.3.2 | 20 s + 76 s | 51 s + 34 s | 3.2 min |
+  | M1 Max, 64 GB (MacBookPro18,4) | 15.3.2 | 3.4 s + 11 s | 52 s + 47 s | 2.0 min |
 
-  The M1 Max was rerun idle at 16:50 and matched its 15:27 run, so the
-  slower GPU is not load. The base M1 is 2.6x faster per GPU epoch
-  (5.2 s against 13.2 s); the likely cause is macOS 26's Metal against
-  15.3's (PyTorch's MPS backend runs on the OS's MPSGraph), not tested.
-  Test accuracies are identical on both (probe 93.6%, fine-tune 95.5%).
+  Each time is the whole step, evaluation included; one CPU epoch alone
+  takes 28 s on the M1 and 35 s on the M1 Max. The M1 Max row is from
+  23 December, after a restart. Its two runs on 22 December (15:27, and
+  idle at 16:50) agreed with each other but were about 7x slower on the
+  GPU (13.2 s per epoch against 1.9 s), with the same macOS and torch; the
+  CPU and onnxruntime times did not change. So the cause was some GPU
+  state that the restart cleared, not macOS 15's Metal as first guessed;
+  what that state was is not known. The M1 Max is now 2.7x faster per GPU
+  epoch than the base M1 (1.9 s against 5.2 s), in line with its larger
+  GPU. Test accuracies are identical on every run (probe 93.6%, fine-tune
+  95.5%).
 
-  So the whole recipe takes under 2 minutes on the GPU of every Mac
-  measured, and about 3 minutes on the CPU alone (probe plus 5 epochs of
-  about 35 s). Not yet measured: an 8 GB Mac, an Intel Mac (no PyTorch
-  2.15 build), Windows and Linux.
+  So the whole recipe takes under a minute on the GPU of every Mac
+  measured (15–45 s), and 3–4 minutes on the CPU alone (probe plus 5
+  epochs of 28–35 s). Not yet measured: an 8 GB Mac, an Intel Mac (no
+  PyTorch 2.15 build), Windows and Linux.
 
 **Still open:**
 
