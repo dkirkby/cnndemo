@@ -16,11 +16,15 @@ show it leaves the page. See [`PLAN.md`](PLAN.md) for the design, and
 
 ## On your own laptop
 
+**Students: start at [`notebooks/README.md`](notebooks/README.md)**, the
+step-by-step setup for a Mac, Windows or Linux. This section is the
+instructor's version, Mac only, with the benchmark.
+
 **What you need:**
 
 - **A Mac with Apple silicon** (M1 or later) **and macOS 14 or later.**
   PyTorch 2.15 publishes no build for Intel Macs, or for older macOS.
-  Windows and Linux will be covered later; they are not tested yet.
+  Windows and Linux: see `notebooks/README.md`; neither is tested yet.
 - **About 2 GB of disk:** 1.2 GB for the Python environment, 740 MB for the
   images (the zip and its contents), 45 MB for the network's weights.
 - **About 650 MiB of downloads** in all. Each one is listed below, and the

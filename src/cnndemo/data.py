@@ -130,7 +130,8 @@ def survey() -> list[Record]:
         with Image.open(p) as im:
             native = im.size
         rgb = load(p)
-        out.append(Record(str(p.relative_to(IMAGES)), p.parent.name, native,
+        # as_posix: the split files and every lookup use "/", on Windows too.
+        out.append(Record(p.relative_to(IMAGES).as_posix(), p.parent.name, native,
                           hashlib.sha256(rgb.tobytes()).hexdigest(), dhash(rgb)))
     return out
 
@@ -220,10 +221,10 @@ def split(records: list[Record], group_of: list[int], seed: int = 0,
 def write_split(parts: dict[str, list[str]], linked: list[list[str]]) -> None:
     SPLITS.mkdir(exist_ok=True)
     for name, paths in parts.items():
-        (SPLITS / f"{name}.txt").write_text("\n".join(paths) + "\n")
+        (SPLITS / f"{name}.txt").write_text("\n".join(paths) + "\n", newline="\n")
     (SPLITS / "linked.txt").write_text(
         "# Groups kept on one side of the split (data.similar_pairs), one per line\n"
-        + "".join(" ".join(g) + "\n" for g in linked))
+        + "".join(" ".join(g) + "\n" for g in linked), newline="\n")
 
 
 def make_split(seed: int = 0) -> dict[str, list[str]]:

@@ -19,7 +19,11 @@ where they disagree with the plan, the notes are newer.
 - **torch and torchvision stay pinned at the lectures repo's versions**
   (2.15.0 and 0.29.2), so the deck and this pipeline cannot disagree. Python
   is pinned to 3.12 in `.python-version`. torch 2.15 has Mac wheels only for
-  Apple silicon on macOS 14 or later: the README's student section says so.
+  Apple silicon on macOS 14 or later, and none for Windows on ARM:
+  `notebooks/README.md`, the students' setup page for Mac, Windows and
+  Linux, says so. Windows and Linux are not tested yet. `.gitattributes`
+  turns off line-ending conversion so a Windows checkout keeps the published
+  hashes; split paths are always written with `/` (`data.survey`).
 - **Ask before downloading any file**: name it, its source and its size.
   Approved so far: UC Merced (from the Hugging Face mirror, checked against
   its SHA-256 in `data.py`), torchvision's ResNet-18 weights (SHA-256 in
@@ -50,6 +54,7 @@ where they disagree with the plan, the notes are newer.
 | `src/cnndemo/experiments.py` | E-A to E-E, the published model, `published/metrics.json` |
 | `src/cnndemo/export.py` | the ONNX model (preprocessing in the graph), golden probes, manifest; `verify` |
 | `src/cnndemo/samples.py` | the demo's 21 bundled PNGs (golden.json's whole-image probes) and the original model's top 5 for each |
+| `notebooks/README.md` | the students' starting page: install git and uv, clone, `uv sync`, `cnndemo data`, open the notebook, on a Mac, Windows or Linux. Lecture 4's #ex-finetune slide links to it |
 | `notebooks/finetune.ipynb` | the student case study (Stage 4), committed without outputs; `CNNDEMO_NOTEBOOK=1 uv run pytest tests/test_notebook.py` runs it end to end, then `notes/stage4.py` writes `notes/stage4.json` |
 | `frontend/` | the browser demo: Vite + TypeScript + onnxruntime-web (WebAssembly only); `npm test` runs the golden probes in Node; `npm run record` writes `notes/stage3.json` |
 | `src/cnndemo/bench.py` | `cnndemo bench`: times the in-class recipe on a laptop → `notes/bench/<model>-<date>.json` |

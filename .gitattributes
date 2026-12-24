@@ -1,0 +1,5 @@
+# No line-ending conversion, on any system: every checkout is byte-identical
+# to the repository, so the SHA-256s in published/manifest.json and
+# metrics.json hold on Windows too (Git for Windows converts to CRLF by
+# default). published/e_*.csv are CRLF as Python's csv module wrote them.
+* -text
