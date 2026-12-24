@@ -89,9 +89,9 @@ This runs the recipe a student will run in class, on the Apple GPU:
 - then five epochs of full fine-tuning at 128 pixels.
 
 It then runs the same on the CPU alone (the probe, and one epoch), and times
-the browser model. It took 2–3.5 minutes on the two Macs measured so far. The results go in
-`notes/bench/<Mac model>-<date>.json`. The file records the Mac's model,
-chip, memory and macOS version, but not its name.
+the browser model. It took about 2 minutes on each of the two Macs measured
+so far. The results go in `notes/bench/<Mac model>-<date>.json`. The file
+records the Mac's model, chip, memory and macOS version, but not its name.
 
 **6. The case study notebook:**
 

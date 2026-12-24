@@ -9,7 +9,7 @@
        bounds the browser demo's speed from below.
 
 Writes notes/bench/<computer model>-<date>.json; the computer's name is not
-recorded. Needs `cnndemo data` first. 3.3 minutes on an M1 Max.
+recorded. Needs `cnndemo data` first. About 2 minutes on an M1 Max.
 """
 
 from __future__ import annotations

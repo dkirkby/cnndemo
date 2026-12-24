@@ -35,7 +35,7 @@ others are the same everywhere.
 - **On Windows**, the PyTorch that gets installed uses the CPU only, even if
   the laptop has an NVIDIA GPU. The notebook runs fine on a CPU, just more
   slowly. For a sense of scale, on the CPUs of the two MacBook Pros tested,
-  the linear probe took 43–51 seconds and each training epoch 28–34 seconds,
+  the linear probe took 43–52 seconds and each training epoch 28–35 seconds,
   so the five-epoch fine-tune takes a few minutes. Many laptop CPUs are
   slower.
 
